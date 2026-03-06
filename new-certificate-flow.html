@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEW Certificate System — ASU</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #8C1D40;
+    --maroon-dark: #6B1530;
+    --maroon-pale: #F5E8ED;
+    --gold: #FFC627;
+    --gold-dark: #E5A800;
+    --gold-pale: #FFF8E0;
+    --black: #191919;
+    --gray-dark: #3D3D3D;
+    --gray-mid: #717171;
+    --gray-light: #E8E8E8;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #EDEDED;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+
+  .poster {
+    background: var(--white);
+    width: 100%;
+    max-width: 960px;
+    box-shadow: 0 4px 32px rgba(0,0,0,0.18);
+    overflow: hidden;
+  }
+
+  /* TOP BAND */
+  .top-band {
+    background: var(--maroon);
+    padding: 0;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .top-band-gold-bar {
+    width: 8px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .top-band-inner {
+    padding: 26px 44px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex: 1;
+  }
+
+  .top-band-left { flex: 1; }
+
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 5px;
+  }
+
+  .main-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+
+  .main-title span {
+    color: var(--gold);
+  }
+
+  .top-band-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+    max-width: 220px;
+    text-align: right;
+    font-weight: 400;
+  }
+
+  /* CONTENT AREA */
+  .content {
+    padding: 36px 44px 40px;
+  }
+
+  /* FLOW ROW */
+  .flow {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* NODES */
+  .node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .node-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 11px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .node-num {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 20px;
+    height: 20px;
+    border-radius: 2px;
+    background: var(--black);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    font-family: 'Barlow Condensed', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .node-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--black);
+    line-height: 1.2;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .node-sub {
+    font-size: 10.5px;
+    color: var(--gray-mid);
+    line-height: 1.4;
+    max-width: 96px;
+    font-weight: 400;
+  }
+
+  /* NODE COLORS */
+  .node-menu .node-icon    { background: var(--gold-pale); border: 2px solid var(--gold-dark); }
+  .node-shell .node-icon   { background: var(--maroon-pale); border: 2px solid rgba(140,29,64,0.3); }
+  .node-verified .node-icon{ background: #E8F5E8; border: 2px solid #4A9050; }
+  .node-course .node-icon  { background: var(--gray-light); border: 2px solid #AAAAAA; }
+  .node-cert .node-icon    { background: var(--maroon); border: 2px solid var(--gold); }
+
+  /* ARROWS */
+  .arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 4px;
+    padding-bottom: 38px;
+  }
+
+  .arrow-line {
+    width: 32px;
+    height: 2px;
+    background: var(--gold-dark);
+    position: relative;
+  }
+
+  .arrow-line::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: -4px;
+    border-left: 8px solid var(--gold-dark);
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+  }
+
+  .arrow-note {
+    font-size: 8.5px;
+    color: var(--gray-mid);
+    text-align: center;
+    margin-top: 5px;
+    line-height: 1.3;
+    max-width: 58px;
+    font-style: italic;
+  }
+
+  /* DETAIL CARDS ROW */
+  .detail-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 3px solid var(--gold);
+  }
+
+  .detail-card {
+    padding: 13px 13px 11px;
+    border-top: 3px solid transparent;
+  }
+
+  .detail-card-menu    { background: var(--gold-pale); border-top-color: var(--gold-dark); }
+  .detail-card-shell   { background: var(--maroon-pale); border-top-color: var(--maroon); }
+  .detail-card-verified{ background: #EEF7EE; border-top-color: #4A9050; }
+  .detail-card-course  { background: #F4F4F4; border-top-color: #888; }
+  .detail-card-cert    { background: var(--maroon); border-top-color: var(--gold); }
+
+  .detail-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .detail-card-menu .detail-card-title    { color: #7A5800; }
+  .detail-card-shell .detail-card-title   { color: var(--maroon); }
+  .detail-card-verified .detail-card-title{ color: #2E6B34; }
+  .detail-card-course .detail-card-title  { color: var(--gray-dark); }
+  .detail-card-cert .detail-card-title    { color: var(--gold); }
+
+  .detail-item {
+    font-size: 10.5px;
+    color: var(--gray-dark);
+    line-height: 1.45;
+    padding: 2.5px 0;
+    display: flex;
+    gap: 5px;
+    align-items: flex-start;
+  }
+
+  .detail-card-cert .detail-item { color: rgba(255,255,255,0.85); }
+
+  .detail-item::before {
+    content: '·';
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--gold-dark);
+  }
+
+  .detail-card-cert .detail-item::before { color: var(--gold); }
+  .detail-card-verified .detail-item::before { color: #4A9050; }
+  .detail-card-course .detail-item::before { color: #888; }
+  .detail-card-shell .detail-item::before { color: var(--maroon); }
+
+  /* KEY INSIGHT */
+  .insight-bar {
+    margin-top: 20px;
+    background: var(--black);
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .insight-icon {
+    width: 34px;
+    height: 34px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .insight-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.6;
+  }
+
+  .insight-text strong { color: var(--gold); }
+
+  /* ASU FOOTER */
+  .asu-footer {
+    background: var(--maroon);
+    padding: 10px 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .asu-footer-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .asu-wordmark {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  .asu-wordmark span { color: var(--gold); }
+
+  svg { display: block; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- TOP BAND -->
+  <div class="top-band">
+    <div class="top-band-gold-bar"></div>
+    <div class="top-band-inner">
+      <div class="top-band-left">
+        <div class="eyebrow">Mary Lou Fulton College for Teaching and Learning Innovation · Educator Preparation Program</div>
+        <div class="main-title">How the <span>Certificate in Foundations of Next Education Workforce</span> Works</div>
+      </div>
+      <div class="top-band-right">
+        <div class="subtitle">From activity menus to verified submissions to a program-wide credential</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- FLOW -->
+    <div class="flow">
+
+      <!-- NODE 1: MENU -->
+      <div class="node node-menu">
+        <div class="node-icon">
+          <div class="node-num">1</div>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7A5800" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+            <circle cx="4" cy="6" r="1.5" fill="#7A5800" stroke="none"/><circle cx="4" cy="12" r="1.5" fill="#7A5800" stroke="none"/><circle cx="4" cy="18" r="1.5" fill="#7A5800" stroke="none"/>
+          </svg>
+        </div>
+        <div class="node-label">Activity Menu</div>
+        <div class="node-sub">Student selects one activity</div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-note">chooses & completes</div>
+      </div>
+
+      <!-- NODE 2: CANVAS SHELL -->
+      <div class="node node-shell">
+        <div class="node-icon">
+          <div class="node-num">2</div>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8C1D40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <path d="M3 9h18M9 21V9"/>
+          </svg>
+        </div>
+        <div class="node-label">NEW Canvas Shell</div>
+        <div class="node-sub">Submits artifact to program hub</div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-note">shell generates</div>
+      </div>
+
+      <!-- NODE 3: VERIFIED SUBMISSION -->
+      <div class="node node-verified">
+        <div class="node-icon">
+          <div class="node-num">3</div>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2E6B34" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L3 7v5c0 5 3.8 9.7 9 11 5.2-1.3 9-6 9-11V7L12 2z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </div>
+        <div class="node-label">Verified Submission</div>
+        <div class="node-sub">Timestamped receipt issued</div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-note">student uploads to</div>
+      </div>
+
+      <!-- NODE 4: COURSE ASSIGNMENT -->
+      <div class="node node-course">
+        <div class="node-icon">
+          <div class="node-num">4</div>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="12" y2="17"/>
+          </svg>
+        </div>
+        <div class="node-label">Course Assignment</div>
+        <div class="node-sub">Submitted with artifact + receipt</div>
+      </div>
+
+      <!-- ARROW -->
+      <div class="arrow">
+        <div class="arrow-line"></div>
+        <div class="arrow-note">accumulates toward</div>
+      </div>
+
+      <!-- NODE 5: CERTIFICATE -->
+      <div class="node node-cert">
+        <div class="node-icon">
+          <div class="node-num" style="background:var(--gold);color:var(--black);">✓</div>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFC627" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="6"/>
+            <path d="M8.56 14.4L8 21l4-2 4 2-.56-6.6"/>
+          </svg>
+        </div>
+        <div class="node-label">Foundations of NEW</div>
+        <div class="node-sub">7 artifacts = credential earned</div>
+      </div>
+
+    </div><!-- end flow -->
+
+    <!-- DETAIL CARDS -->
+    <div class="detail-row">
+
+      <div class="detail-card detail-card-menu">
+        <div class="detail-card-title">Activity Menu</div>
+        <div class="detail-item">Two menus: 100–200 and 300–400 level</div>
+        <div class="detail-item">10 activities each to choose from</div>
+        <div class="detail-item">Tied to specific courses & topics</div>
+        <div class="detail-item">No activity may be repeated</div>
+      </div>
+
+      <div class="detail-card detail-card-shell">
+        <div class="detail-card-title">NEW Canvas Shell</div>
+        <div class="detail-item">Program-wide hub, separate from courses</div>
+        <div class="detail-item">Tracks all submitted artifacts</div>
+        <div class="detail-item">Logs submission date & activity type</div>
+        <div class="detail-item">Not directly accessible by course instructors</div>
+      </div>
+
+      <div class="detail-card detail-card-verified">
+        <div class="detail-card-title">Verified Submission</div>
+        <div class="detail-item">Auto-generated receipt on submission</div>
+        <div class="detail-item">Includes: date, activity name, course</div>
+        <div class="detail-item">Confirms it's unique (no duplicate)</div>
+        <div class="detail-item">Student downloads and keeps receipt</div>
+      </div>
+
+      <div class="detail-card detail-card-course">
+        <div class="detail-card-title">Course Assignment</div>
+        <div class="detail-item">Student uploads artifact + receipt together</div>
+        <div class="detail-item">Instructor grades the artifact itself</div>
+        <div class="detail-item">Receipt proves timely, non-repeated submission</div>
+        <div class="detail-item">No need for instructor to access the shell</div>
+      </div>
+
+      <div class="detail-card detail-card-cert">
+        <div class="detail-card-title">Certificate in Foundations of NEW</div>
+        <div class="detail-item">3 lower division artifacts</div>
+        <div class="detail-item">3 upper division artifacts</div>
+        <div class="detail-item">1 signature capstone artifact</div>
+        <div class="detail-item">Portfolio reflection · Faculty verified</div>
+      </div>
+
+    </div>
+
+    <!-- INSIGHT BAR -->
+    <div class="insight-bar">
+      <div class="insight-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#191919" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <div class="insight-text">
+        <strong>Why two submission points?</strong> The Foundations of NEW Canvas shell is the portfolio of record — it tracks uniqueness and timestamps each artifact. Because course instructors don't have access to the shell, the <strong>Verified Submission receipt</strong> is what students attach to their course assignment as proof the artifact was submitted recently and hasn't been reused.
+      </div>
+    </div>
+
+  </div><!-- end content -->
+
+  <!-- ASU FOOTER -->
+  <div class="asu-footer">
+    <div class="asu-footer-text">Certificate in Foundations of Next Education Workforce · Mary Lou Fulton College for Teaching and Learning Innovation</div>
+    <div class="asu-wordmark">Arizona <span>State</span> University</div>
+  </div>
+
+</div>
+</body>
+</html>
